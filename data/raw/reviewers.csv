@@ -1,0 +1,4 @@
+reviewer_id,reviewer_name,role,domain_expertise,calibration_score,active
+REV_A,Reviewer A,expert,sales analytics,0.92,true
+REV_B,Reviewer B,expert,SQL,0.88,true
+REV_C,Reviewer C,reviewer,analytics,0.80,true

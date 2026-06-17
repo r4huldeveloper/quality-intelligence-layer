@@ -1,0 +1,96 @@
+/* Design tokens — executive command-center (2026) */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Surfaces — near-black with a cool blue undertone for depth */
+  --bg-base: #08090d;
+  --bg-elevated: #111319;
+  --bg-elevated-2: #161922;
+  --bg-hover: #1d212c;
+  --bg-code: #0a0b10;
+
+  /* Card surface gradient + sheen */
+  --surface-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 40%, transparent 100%);
+  --surface-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 45%);
+
+  /* Borders — light hairlines instead of heavy gray */
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Text */
+  --text-primary: #f6f7f9;
+  --text-secondary: #b9bec9;
+  --text-muted: #7d828f;
+  --text-faint: #565b66;
+
+  /* Accent — indigo → violet */
+  --accent: #6366f1;
+  --accent-bright: #818cf8;
+  --accent-2: #a855f7;
+  --accent-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --accent-grad-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(168, 85, 247, 0.14) 100%);
+  --accent-glow: rgba(99, 102, 241, 0.45);
+  --accent-soft: rgba(99, 102, 241, 0.14);
+
+  /* Status — refined, jewel-toned */
+  --success: #34d399;
+  --success-bright: #6ee7b7;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-bright: #fcd34d;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #fb7185;
+  --danger-bright: #fda4af;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+
+  /* Radii */
+  --radius-lg: 18px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-pill: 999px;
+
+  /* Layered shadows for real depth */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.6), 0 4px 12px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px var(--accent-soft), 0 8px 28px -8px var(--accent-glow);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Type */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+  --num: 'Inter', sans-serif;
+
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stApp[data-theme="light"] {
+  --bg-base: #f7f8fa;
+  --bg-elevated: #ffffff;
+  --bg-elevated-2: #ffffff;
+  --bg-hover: #f1f2f5;
+  --bg-code: #0f1117;
+  --surface-grad: linear-gradient(180deg, rgba(0, 0, 0, 0.015) 0%, transparent 100%);
+  --surface-sheen: none;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --text-primary: #0b0d12;
+  --text-secondary: #3a3f4b;
+  --text-muted: #6b7180;
+  --text-faint: #9aa0ac;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 0 28px 64px -18px rgba(0, 0, 0, 0.18);
+}

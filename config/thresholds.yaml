@@ -1,0 +1,12 @@
+delivery:
+  deliver_min_score: 90
+  deliver_with_caveats_min_score: 80
+  rework_min_score: 65
+  max_critical_fail_rate: 0.02
+  max_ambiguity_rate: 0.03
+
+reviewer_flags:
+  min_gold_agreement: 0.80
+  max_false_pass_rate: 0.10
+  max_false_fail_rate: 0.15
+  max_overturn_rate: 0.15

@@ -1,0 +1,14 @@
+sql_score:
+  parse_valid: 10
+  execution_valid: 20
+  result_match: 40
+  table_match: 10
+  column_match: 10
+  efficiency: 5
+  safety: 5
+
+task_quality:
+  sql_score: 0.60
+  human_correctness: 0.20
+  task_clarity: 0.10
+  ambiguity_inverse: 0.10

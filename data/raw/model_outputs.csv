@@ -1,0 +1,16 @@
+output_id,task_id,model_name,run_id,prompt_version,predicted_sql,raw_model_response,latency_ms
+O001,T001,gpt-x,R001,v1,"SELECT c.country, ROUND(SUM(o.amount), 2) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'paid' AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01' GROUP BY c.country ORDER BY c.country","SQL only",1200
+O002,T002,gpt-x,R001,v1,"SELECT c.customer_name, ROUND(SUM(o.amount), 2) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_name ORDER BY revenue DESC LIMIT 3","Forgot year filter",1300
+O003,T003,gpt-x,R001,v1,"SELECT month(order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status = 'paid' AND order_date >= '2024-01-01' GROUP BY month ORDER BY month","Wrong functions/column for SQLite",1100
+O004,T004,gpt-x,R001,v1,"SELECT COUNT(*) AS missing_status_orders FROM orders WHERE status IS NULL","SQL only",900
+O005,T005,gpt-x,R001,v1,"SELECT segment, ROUND(AVG(amount), 2) AS avg_order_value FROM orders WHERE status = 'paid' GROUP BY segment ORDER BY segment","Missing customer join",1000
+O006,T006,gpt-x,R001,v1,"SELECT COUNT(*) AS paid_orders_2024 FROM orders WHERE status = 'paid' AND order_date >= '2024-01-01' AND order_date < '2025-01-01'","Correct",950
+O007,T007,gpt-x,R001,v1,"SELECT c.segment, ROUND(SUM(o.amount), 2) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'paid' AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01' GROUP BY c.segment ORDER BY c.segment","Correct",1050
+O008,T008,gpt-x,R001,v1,"SELECT COUNT(DISTINCT customer_id) AS customers_with_orders FROM orders","Correct",880
+O009,T009,gpt-x,R001,v1,"SELECT substr(order_date, 1, 7) AS month, ROUND(SUM(amount), 2) AS revenue FROM orders WHERE status = 'paid' AND order_date >= '2024-01-01' AND order_date < '2025-01-01' GROUP BY month ORDER BY revenue DESC LIMIT 1","Correct",1150
+O010,T010,gpt-x,R001,v1,"SELECT c.country, ROUND(AVG(o.amount), 2) AS avg_order_value FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.country ORDER BY c.country","Missing paid filter",1020
+O011,T011,gpt-x,R001,v1,"SELECT DISTINCT status FROM orders ORDER BY status","Correct",850
+O012,T012,gpt-x,R001,v1,"SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status != 'paid'","Wrong filter counts non-paid not cancelled",980
+O013,T013,gpt-x,R001,v1,"SELECT ROUND(SUM(total_amount), 2) AS total_paid_revenue_2024 FROM orders WHERE status = 'paid' AND order_date >= '2024-01-01' AND order_date < '2025-01-01'","Invalid column total_amount",1000
+O014,T014,gpt-x,R001,v1,"SELECT ROUND(SUM(amount), 2) AS total_revenue FROM orders WHERE status = 'paid'","Matches default paid interpretation",1100
+O015,T015,gpt-x,R001,v1,"SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY status","Correct",920

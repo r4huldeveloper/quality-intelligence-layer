@@ -1,0 +1,13 @@
+{
+  "batch_id": "B001",
+  "task_count": 15,
+  "batch_score": 78.87,
+  "delivery_decision": "REWORK",
+  "avg_sql_score": 78.47,
+  "parse_valid_rate": 1.0,
+  "execution_valid_rate": 0.8,
+  "result_match_rate": 0.6,
+  "critical_fail_rate": 0.2,
+  "ambiguity_rate": 0.0667,
+  "human_correctness_avg": 0.6933
+}

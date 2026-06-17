@@ -1,0 +1,34 @@
+task_errors:
+  TASK_AMBIGUOUS: Question has multiple valid interpretations.
+  TASK_MISSING_CONTEXT: Missing schema or business context.
+  TASK_UNREALISTIC: Task is not representative of client usage.
+  TASK_DUPLICATE: Duplicate or near-duplicate task.
+  TASK_WRONG_DIFFICULTY: Difficulty label is incorrect.
+  TASK_INVALID_GOLD: Gold SQL is wrong or does not execute.
+  TASK_NO_GOLD: Missing gold answer.
+
+sql_errors:
+  SQL_PARSE_ERROR: SQL cannot be parsed or appears malformed.
+  SQL_EXEC_ERROR: SQL fails during execution.
+  SQL_WRONG_TABLE: Wrong table selected.
+  SQL_WRONG_COLUMN: Wrong column selected.
+  SQL_JOIN_ERROR: Join logic is incorrect.
+  SQL_FILTER_ERROR: WHERE condition is incorrect.
+  SQL_AGG_ERROR: Aggregation is incorrect.
+  SQL_GROUPBY_ERROR: GROUP BY is incorrect.
+  SQL_ORDERBY_ERROR: Sorting is incorrect.
+  SQL_LIMIT_ERROR: LIMIT or top-k logic is incorrect.
+  SQL_DATE_ERROR: Date/time handling is incorrect.
+  SQL_NULL_ERROR: NULL handling is incorrect.
+  SQL_DUPLICATE_ERROR: Duplicate rows are mishandled.
+  SQL_DIALECT_ERROR: SQL dialect mismatch.
+  SQL_INEFFICIENT: Correct but unnecessarily expensive.
+  SQL_UNSAFE: Unsafe mutation or destructive command.
+
+review_errors:
+  REVIEWER_FALSE_PASS: Reviewer accepted bad output.
+  REVIEWER_FALSE_FAIL: Reviewer rejected good output.
+  REVIEWER_LOW_CONFIDENCE: Reviewer was unsure.
+  REVIEWER_INCONSISTENT: Reviewer contradicts calibration/gold.
+  REVIEWER_MISSING_COMMENT: No explanation for low score.
+  REVIEWER_TAXONOMY_MISMATCH: Wrong error code assigned.

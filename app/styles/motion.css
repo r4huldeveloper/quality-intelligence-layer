@@ -1,0 +1,163 @@
+/* Motion and micro-interactions */
+
+@keyframes ambientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.stApp {
+  background-color: var(--bg-base) !important;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99, 102, 241, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%) !important;
+  background-size: 200% 200%;
+  animation: ambientShift 20s ease infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card,
+.insight-strip,
+.task-detail-panel {
+  animation: fadeUp 0.45s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0ms; }
+.card:nth-child(2) { animation-delay: 60ms; }
+.card:nth-child(3) { animation-delay: 120ms; }
+.card:nth-child(4) { animation-delay: 180ms; }
+
+.anim-delay-1 { animation-delay: 60ms; }
+.anim-delay-2 { animation-delay: 120ms; }
+.anim-delay-3 { animation-delay: 180ms; }
+
+.pipeline-step {
+  animation: fadeUp 0.4s ease both;
+}
+
+.pipeline-step:nth-child(1) { animation-delay: 80ms; }
+.pipeline-step:nth-child(3) { animation-delay: 140ms; }
+.pipeline-step:nth-child(5) { animation-delay: 200ms; }
+
+.reviewer-card {
+  animation: fadeUp 0.45s ease both;
+}
+
+.reviewer-card:nth-child(1) { animation-delay: 0ms; }
+.reviewer-card:nth-child(2) { animation-delay: 80ms; }
+.reviewer-card:nth-child(3) { animation-delay: 160ms; }
+.reviewer-card:nth-child(4) { animation-delay: 240ms; }
+
+.insight-strip {
+  animation-delay: 240ms;
+}
+
+@keyframes gaugeDraw {
+  from {
+    stroke-dashoffset: var(--gauge-circ);
+  }
+  to {
+    stroke-dashoffset: var(--gauge-offset);
+  }
+}
+
+.gauge-ring-fill {
+  stroke-dashoffset: var(--gauge-circ);
+  animation: gaugeDraw 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes barGrow {
+  from {
+    width: 0 !important;
+  }
+}
+
+.bar-fill-animate {
+  animation: barGrow 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+@keyframes agreementGrow {
+  from {
+    width: 0 !important;
+  }
+}
+
+.agreement-fill-animate {
+  animation: agreementGrow 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: 200ms;
+}
+
+@keyframes pulseWarn {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.25);
+  }
+}
+
+.pipeline-step.warn {
+  animation: fadeUp 0.4s ease both, pulseWarn 2.5s ease-in-out infinite;
+  animation-delay: 140ms, 0.6s;
+}
+
+@keyframes pulseRework {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.3);
+  }
+}
+
+.badge-rework {
+  animation: pulseRework 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseUrgent {
+  0%, 100% {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 16px 2px rgba(239, 68, 68, 0.15);
+  }
+}
+
+.card-urgent {
+  animation: fadeUp 0.45s ease both, pulseUrgent 2.5s ease-in-out infinite;
+  animation-delay: 120ms, 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp,
+  .card,
+  .pipeline-step,
+  .reviewer-card,
+  .insight-strip,
+  .gauge-ring-fill,
+  .bar-fill-animate,
+  .agreement-fill-animate,
+  .badge-rework,
+  .card-urgent,
+  .anim-delay-1,
+  .anim-delay-2,
+  .anim-delay-3 {
+    animation: none !important;
+  }
+}

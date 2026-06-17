@@ -1,0 +1,7 @@
+rework_id,task_id,question,severity,final_sql_score,reason,suggested_action,status
+RW_001,T002,Who are the top 3 customers by revenue in 2024?,P2,58.89,SQL_WRONG_COLUMN,Review selected columns and aliases.,open
+RW_002,T003,Show monthly revenue trend for paid orders in 2024.,P1,36.0,SQL_EXEC_ERROR,Fix executable SQL syntax/functions/columns.,open
+RW_003,T005,Average order value by customer segment for paid orders.,P1,31.0,SQL_EXEC_ERROR,Fix executable SQL syntax/functions/columns.,open
+RW_004,T010,What is the average paid order value by customer country?,P2,58.0,SQL_WRONG_COLUMN,Review selected columns and aliases.,open
+RW_005,T012,How many cancelled orders are there?,P2,56.0,SQL_WRONG_COLUMN,Review selected columns and aliases.,open
+RW_006,T013,What is total paid revenue in 2024?,P1,37.14,SQL_EXEC_ERROR,Fix executable SQL syntax/functions/columns.,open

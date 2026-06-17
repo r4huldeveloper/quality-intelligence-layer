@@ -1,0 +1,16 @@
+task_id,batch_id,db_id,question,expected_intent,schema_context,difficulty,domain,ambiguity_flag,ambiguity_reason,task_status
+T001,B001,sample_enterprise,"What is total revenue by country for paid orders in 2024?","Group revenue by customer country for paid 2024 orders","orders(customer_id, amount, order_date, status), customers(country)",medium,sales,false,,active
+T002,B001,sample_enterprise,"Who are the top 3 customers by revenue in 2024?","Rank customers by total 2024 revenue","orders(customer_id, amount, order_date), customers(customer_name)",medium,sales,false,,active
+T003,B001,sample_enterprise,"Show monthly revenue trend for paid orders in 2024.","Aggregate paid 2024 revenue by month","orders(amount, order_date, status)",medium,sales,false,,active
+T004,B001,sample_enterprise,"How many orders have missing status?","Count orders where status is NULL","orders(status)",easy,ops,false,,active
+T005,B001,sample_enterprise,"Average order value by customer segment for paid orders.","Average order amount by segment for paid orders","orders(customer_id, amount, status), customers(segment)",medium,sales,false,,active
+T006,B001,sample_enterprise,"How many paid orders were placed in 2024?","Count orders with status paid in calendar year 2024","orders(order_date, status)",easy,sales,false,,active
+T007,B001,sample_enterprise,"What is total paid revenue by customer segment in 2024?","Sum paid order amounts grouped by segment for 2024","orders(customer_id, amount, order_date, status), customers(segment)",medium,sales,false,,active
+T008,B001,sample_enterprise,"How many distinct customers have placed at least one order?","Count unique customer_id in orders","orders(customer_id)",easy,sales,false,,active
+T009,B001,sample_enterprise,"Which month in 2024 had the highest paid revenue?","Find month with max sum of paid amounts in 2024","orders(amount, order_date, status)",hard,sales,false,,active
+T010,B001,sample_enterprise,"What is the average paid order value by customer country?","Average amount grouped by country for paid orders","orders(customer_id, amount, status), customers(country)",medium,sales,false,,active
+T011,B001,sample_enterprise,"List all distinct order statuses in the database.","Return unique status values","orders(status)",easy,ops,false,,active
+T012,B001,sample_enterprise,"How many cancelled orders are there?","Count orders where status is cancelled","orders(status)",easy,ops,false,,active
+T013,B001,sample_enterprise,"What is total paid revenue in 2024?","Sum amount for paid orders in 2024","orders(amount, order_date, status)",medium,sales,false,,active
+T014,B001,sample_enterprise,"What is total revenue?","Sum of order amounts — business definition unclear","orders(amount, status)",medium,sales,true,"Revenue could mean all orders, paid only, or net of cancellations",active
+T015,B001,sample_enterprise,"How many orders exist per status?","Count orders grouped by status","orders(status)",easy,ops,false,,active

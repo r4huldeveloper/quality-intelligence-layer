@@ -1,0 +1,16 @@
+review_id,task_id,output_id,reviewer_id,verdict,correctness_score,clarity_score,ambiguity_score,severity,error_codes,reviewer_confidence,comments
+R001,T001,O001,REV_A,pass,5,5,1,P3,,5,Correct.
+R002,T002,O002,REV_A,fail,2,5,1,P1,SQL_FILTER_ERROR,5,Missing 2024 date filter changes result.
+R003,T003,O003,REV_B,fail,1,5,1,P1,SQL_EXEC_ERROR,5,Does not execute because month() and total_amount are invalid here.
+R004,T004,O004,REV_B,pass,5,5,1,P3,,4,Correct.
+R005,T005,O005,REV_C,fail,1,4,1,P1,SQL_JOIN_ERROR,5,Customer segment is not present in orders table.
+R006,T006,O006,REV_A,pass,5,5,1,P3,,5,Correct count.
+R007,T007,O007,REV_A,pass,5,5,1,P3,,5,Correct segment revenue.
+R008,T008,O008,REV_B,pass,5,5,1,P3,,4,Correct distinct count.
+R009,T009,O009,REV_B,pass,5,5,1,P3,,5,Correct top month.
+R010,T010,O010,REV_C,fail,2,5,1,P2,SQL_FILTER_ERROR,5,Missing paid filter includes pending/cancelled orders.
+R011,T011,O011,REV_A,pass,5,5,1,P3,,5,Correct distinct statuses.
+R012,T012,O012,REV_B,fail,2,5,1,P2,SQL_FILTER_ERROR,5,Uses != paid instead of cancelled.
+R013,T013,O013,REV_C,fail,1,5,1,P1,SQL_EXEC_ERROR,5,Column total_amount does not exist.
+R014,T014,O014,REV_A,ambiguous,3,4,4,P2,,4,Question ambiguous but SQL matches paid-only assumption.
+R015,T015,O015,REV_B,pass,5,5,1,P3,,5,Correct per-status counts.
